@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Digital Marketing Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            /* Common Colors - Analytics Section */
+            --primary: #1E3A8A;
+            --primary-light: #3B82F6;
+            --secondary: #475569;
+            --bg-main: #F1F5F9;
+            --bg-card: #FFFFFF;
+            --border: #E2E8F0;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --success: #10B981;
+            --warning: #D97706;
+            --accent: #8B5CF6;
+
+            /* Common Colors - Facebook Section */
+            --fb-brand-primary: #0f204b;
+            --fb-brand-secondary: #1a3673;
+            --fb-accent-color: #e9efff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Sarabun', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .dashboard-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* =========================================
+           SECTION 1: Analytics & Strategy Styles
+           ========================================= */
+        .dashboard-header-analytics {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .dashboard-header-analytics h1 {
+            font-size: 28px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .dashboard-header-analytics p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .dashboard-header-strategy {
+            background: linear-gradient(135deg, var(--primary), #2563EB);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-header-strategy h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-header-strategy p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .section-divider {
+            margin: 40px 0;
+            border-top: 2px dashed var(--border);
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title {
+            background-color: var(--bg-main);
+            padding: 0 20px;
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 700;
+            position: relative;
+            top: -15px;
+            display: inline-block;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background-color: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .kpi-title {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .kpi-subtext {
+            font-size: 13px;
+            color: var(--success);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .col-span-4 { grid-column: span 4; }
+        .col-span-8 { grid-column: span 8; }
+        .col-span-6 { grid-column: span 6; }
+        .col-span-12 { grid-column: span 12; }
+
+        .card-header {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        /* Analytics Tables */
+        .analytics-section .table-container {
+            overflow-x: auto;
+        }
+
+        .analytics-section table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .analytics-section th, .analytics-section td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            vertical-align: top;
+        }
+
+        .analytics-section th {
+            color: var(--text-muted);
+            font-weight: 600;
+            background-color: #F8FAFC;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .analytics-section tr:last-child td { border-bottom: none; }
+        .analytics-section tr:hover td { background-color: #F8FAFC; }
+
+        .text-right { text-align: right !important; }
+        .text-center { text-align: center !important; }
+        .text-left { text-align: left !important; }
+
+        .bar-container {
+            width: 100%;
+            background-color: var(--bg-main);
+            border-radius: 4px;
+            height: 8px;
+            margin-top: 4px;
+        }
+
+        .bar-fill {
+            background-color: var(--primary-light);
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .insight-list, .action-list {
+            padding-left: 20px;
+            color: var(--secondary);
+            font-size: 14px;
+        }
+
+        .insight-list li, .action-list li {
+            margin-bottom: 10px;
+        }
+
+        .insight-list li::marker { color: var(--primary); }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background-color: #F1F5F9;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .highlight-item:last-child { margin-bottom: 0; }
+        .highlight-icon { font-size: 24px; }
+        .highlight-content h3 {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .highlight-content p { font-size: 14px; color: var(--secondary); }
+
+        .strategy-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .badge-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .badge-status.high { background-color: #FEE2E2; color: #991B1B; }
+        .badge-status.med { background-color: #FEF3C7; color: #92400E; }
+        .badge-status.low { background-color: #D1FAE5; color: #065F46; }
+
+        /* =========================================
+           SECTION 2: Facebook Ads Styles
+           ========================================= */
+        .fb-section {
+            margin-top: 60px;
+        }
+
+        .fb-topbar {
+            background-color: var(--fb-brand-primary);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+        }
+
+        .fb-topbar h1 {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        .fb-date-badge {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .fb-kpi-item {
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--bg-card);
+            border-left: 4px solid var(--fb-brand-primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border-top: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .fb-kpi-title {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .fb-kpi-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--fb-brand-primary);
+        }
+
+        .fb-main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .fb-audience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .fb-card-header {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--fb-brand-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid var(--fb-accent-color);
+            padding-bottom: 10px;
+        }
+
+        .fb-section table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .fb-section th, .fb-section td {
+            padding: 14px 16px;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .fb-section th:first-child, .fb-section td:first-child {
+            text-align: left;
+        }
+
+        .fb-section th {
+            background-color: var(--fb-accent-color);
+            color: var(--fb-brand-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--fb-brand-secondary);
+        }
+
+        .fb-section tbody tr:hover td {
+            background-color: #f8faff;
+        }
+
+        .fb-section ul, .fb-section ol {
+            padding-left: 20px;
+            color: var(--text-dark);
+        }
+
+        .fb-section li {
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .fb-section li strong {
+            color: var(--fb-brand-primary);
+        }
+
+        /* Post Dashboard Specific Styles */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .post-title-cell {
+            max-width: 350px;
+            text-align: left !important;
+        }
+
+        .post-title-text {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 500;
+            color: var(--fb-brand-primary);
+        }
+
+        .view-btn-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: var(--fb-accent-color);
+            color: var(--fb-brand-primary);
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .view-btn-badge:hover {
+            background: var(--fb-brand-secondary);
+            color: white;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: var(--fb-brand-primary);
+            font-weight: 700;
+            margin: 40px 0 20px 0;
+            padding-left: 15px;
+            border-left: 5px solid var(--fb-brand-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .col-span-4, .col-span-8, .col-span-6 { grid-column: span 12; }
+            .fb-main-grid, .fb-audience-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .fb-topbar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+                text-align: center;
+            }
+            .chart-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+    
+    <div class="analytics-section">
+        <header class="dashboard-header-analytics">
+            <div>
+                <h1>Website Analytics Dashboard</h1>
+                <p>ภาพรวมประสิทธิภาพเว็บไซต์และพฤติกรรมผู้ใช้งาน (Truffleat Thailand)</p>
+            </div>
+            <div style="text-align: right;">
+                <p style="font-weight: 600; color: var(--text-dark);">สถานะ: อัปเดตล่าสุด</p>
+                <p>รอบการวิเคราะห์ปัจจุบัน</p>
+            </div>
+        </header>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <span class="kpi-title">ผู้ใช้ที่ใช้งานอยู่ (Active Users)</span>
+                <span class="kpi-value">1,980</span>
+                <span class="kpi-subtext">ผู้ใช้ใหม่ 1,660 ราย</span>
+            </div>
+            <div class="kpi-card" style="border-left-color: #3B82F6;">
+                <span class="kpi-title">อุปกรณ์ยอดนิยม (Top Device)</span>
+                <span class="kpi-value">Mobile</span>
+                <span class="kpi-subtext">สัดส่วน 66.11%</span>
+            </div>
+            <div class="kpi-card" style="border-left-color: #10B981;">
+                <span class="kpi-title">แหล่งที่มาหลัก (Top Source)</span>
+                <span class="kpi-value">Direct</span>
+                <span class="kpi-subtext">736 Sessions</span>
+            </div>
+            <div class="kpi-card" style="border-left-color: #8B5CF6;">
+                <span class="kpi-title">เวลาการมีส่วนร่วมเฉลี่ย</span>
+                <span class="kpi-value">15 วิ.</span>
+                <span class="kpi-subtext">ภาพรวมทุกอุปกรณ์</span>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card col-span-8">
+                <h2 class="card-header">หน้าเว็บยอดนิยม (Top Pages)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ชื่อหน้าเว็บ (Page Title)</th>
+                                <th class="text-right">จำนวนการดู</th>
+                                <th style="width: 30%;">สัดส่วนความนิยม</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Caviar – Truffleat Thailand</td>
+                                <td class="text-right">547</td>
+                                <td><div class="bar-container"><div class="bar-fill" style="width: 100%;"></div></div></td>
+                            </tr>
+                            <tr>
+                                <td>Caviar Catering – Truffleat Thailand</td>
+                                <td class="text-right">200</td>
+                                <td><div class="bar-container"><div class="bar-fill" style="width: 36%;"></div></div></td>
+                            </tr>
+                            <tr>
+                                <td>Royal Oscietra – Truffleat Thailand</td>
+                                <td class="text-right">126</td>
+                                <td><div class="bar-container"><div class="bar-fill" style="width: 23%;"></div></div></td>
+                            </tr>
+                            <tr>
+                                <td>Truffleat Thailand</td>
+                                <td class="text-right">112</td>
+                                <td><div class="bar-container"><div class="bar-fill" style="width: 20%;"></div></div></td>
+                            </tr>
+                            <tr>
+                                <td>Royal Kaluga – Truffleat Thailand</td>
+                                <td class="text-right">77</td>
+                                <td><div class="bar-container"><div class="bar-fill" style="width: 14%;"></div></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card col-span-4">
+                <h2 class="card-header">ข้อมูลอายุ (Age Demographics)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ช่วงอายุ</th>
+                                <th class="text-right">จำนวนคลิก</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>25 - 34 ปี</td>
+                                <td class="text-right" style="font-weight: 600; color: var(--primary);">134</td>
+                            </tr>
+                            <tr>
+                                <td>35 - 44 ปี</td>
+                                <td class="text-right">84</td>
+                            </tr>
+                            <tr>
+                                <td>45 - 54 ปี</td>
+                                <td class="text-right">47</td>
+                            </tr>
+                            <tr>
+                                <td>18 - 24 ปี</td>
+                                <td class="text-right">21</td>
+                            </tr>
+                            <tr>
+                                <td>55 - 64 ปี</td>
+                                <td class="text-right">20</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card col-span-6">
+                <h2 class="card-header">แหล่งที่มาของการเข้าชม (Traffic Sources)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>แหล่งที่มา / สื่อ</th>
+                                <th class="text-right">ผู้ใช้ที่ใช้งาน</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>(direct) / (none)</td>
+                                <td class="text-right">736</td>
+                            </tr>
+                            <tr>
+                                <td>facebook / paid</td>
+                                <td class="text-right">590</td>
+                            </tr>
+                            <tr>
+                                <td>google / organic</td>
+                                <td class="text-right">355</td>
+                            </tr>
+                            <tr>
+                                <td>google / cpc</td>
+                                <td class="text-right">207</td>
+                            </tr>
+                            <tr>
+                                <td>l.facebook.com / referral</td>
+                                <td class="text-right">10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card col-span-6">
+                <h2 class="card-header">อุปกรณ์และภูมิศาสตร์ (Devices & Geo)</h2>
+                <div class="table-container" style="margin-bottom: 20px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>อุปกรณ์</th>
+                                <th class="text-right">ผู้ใช้</th>
+                                <th class="text-right">สัดส่วน</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>📱 Mobile</td>
+                                <td class="text-right">1,309</td>
+                                <td class="text-right">66.11%</td>
+                            </tr>
+                            <tr>
+                                <td>💻 Desktop</td>
+                                <td class="text-right">641</td>
+                                <td class="text-right">32.37%</td>
+                            </tr>
+                            <tr>
+                                <td>📱 Tablet</td>
+                                <td class="text-right">30</td>
+                                <td class="text-right">1.52%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-container" style="margin-bottom: 20px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ประเทศ</th>
+                                <th class="text-right">ผู้ใช้</th>
+                                <th class="text-right">สัดส่วน</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🇹🇭 Thailand</td>
+                                <td class="text-right">1,489</td>
+                                <td class="text-right">75.20%</td>
+                            </tr>
+                            <tr>
+                                <td>🇨🇳 China</td>
+                                <td class="text-right">150</td>
+                                <td class="text-right">7.58%</td>
+                            </tr>
+                            <tr>
+                                <td>🇸🇬 Singapore</td>
+                                <td class="text-right">126</td>
+                                <td class="text-right">6.36%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <h3 style="font-size: 14px; color: var(--text-muted); margin-bottom: 10px; font-weight: 600; text-transform: uppercase;">จังหวัด (Top Provinces)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>จังหวัด</th>
+                                <th class="text-right">ผู้ใช้</th>
+                                <th class="text-right">สัดส่วน</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>📍 Bangkok</td>
+                                <td class="text-right">834</td>
+                                <td class="text-right">42.12%</td>
+                            </tr>
+                            <tr>
+                                <td>📍 Chon Buri</td>
+                                <td class="text-right">73</td>
+                                <td class="text-right">3.69%</td>
+                            </tr>
+                            <tr>
+                                <td>📍 Phuket</td>
+                                <td class="text-right">50</td>
+                                <td class="text-right">2.53%</td>
+                            </tr>
+                            <tr>
+                                <td>📍 Chiang Mai</td>
+                                <td class="text-right">48</td>
+                                <td class="text-right">2.42%</td>
+                            </tr>
+                            <tr>
+                                <td>📍 Khon Kaen</td>
+                                <td class="text-right">34</td>
+                                <td class="text-right">1.72%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card col-span-12">
+                <h2 class="card-header">สรุปข้อมูลเชิงลึก (Key Insights)</h2>
+                <ul class="insight-list">
+                    <li>กลุ่มเป้าหมายหลักคือช่วงอายุ <strong>25 - 34 ปี</strong> และเพศชายมีสัดส่วนการเข้าชมสูงกว่าเพศหญิงเล็กน้อย (180 เทียบกับ 143)</li>
+                    <li>สินค้าประเภท <strong>Caviar</strong> ได้รับความสนใจสูงสุด โดยหน้าเพจที่เกี่ยวกับ Caviar มีการเข้าชมรวมกันมากกว่า 800 ครั้ง</li>
+                    <li>ผู้ใช้งานกว่า <strong>66%</strong> เข้าชมผ่านโทรศัพท์มือถือ แต่ระยะเวลาการมีส่วนร่วมบน Desktop สูงกว่า (21 วินาที เทียบกับ 12 วินาทีบน Mobile)</li>
+                    <li>การโฆษณาผ่าน <strong>Facebook Paid</strong> เป็นแหล่งที่มาอันดับสอง (590 ราย) รองจากการเข้าชมโดยตรง (Direct)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section-divider">
+            <span class="section-title">Strategic Direction</span>
+        </div>
+
+        <div class="dashboard-header-strategy">
+            <h1>รายงานสรุปจุดเด่นข้อมูล และแผนกลยุทธ์เชิงรุก (Data-Driven Strategy Plan)</h1>
+            <p>วิเคราะห์ต่อยอดจากพฤติกรรมผู้เข้าชมเว็บไซต์ สู่การปรับเปลี่ยนเพื่อเพิ่มยอดขายและการมีส่วนร่วม</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card col-span-4">
+                <h2 class="card-header">🎯 จุดเด่นของข้อมูล (Key Strengths)</h2>
+                
+                <div class="highlight-item" style="border-left-color: var(--primary-light);">
+                    <div class="highlight-icon">📱</div>
+                    <div class="highlight-content">
+                        <h3>Mobile Traffic สูงถึง 66%</h3>
+                        <p>ผู้ใช้งานส่วนใหญ่เข้าถึงเว็บไซต์ผ่านสมาร์ทโฟน สะท้อนให้เห็นถึงพฤติกรรมการเสพข้อมูลที่เน้นความสะดวกรวดเร็ว</p>
+                    </div>
+                </div>
+
+                <div class="highlight-item" style="border-left-color: var(--success);">
+                    <div class="highlight-icon">🐟</div>
+                    <div class="highlight-content">
+                        <h3>ความนิยมในสินค้ากลุ่ม Caviar</h3>
+                        <p>หน้าเว็บเกี่ยวกับ Caviar (รวมหน้าหลักและหน้า Catering) มีปริมาณการเข้าชมสูงที่สุด นำห่างสินค้าประเภทอื่นอย่างมีนัยสำคัญ</p>
+                    </div>
+                </div>
+
+                <div class="highlight-item" style="border-left-color: var(--warning);">
+                    <div class="highlight-icon">👥</div>
+                    <div class="highlight-content">
+                        <h3>กลุ่มเป้าหมายวัยทำงาน (25-34 ปี)</h3>
+                        <p>เป็นกลุ่มที่มีกำลังซื้อสูง และตัดสินใจรวดเร็ว โดยมีช่องทางหลักที่ดึงดูดเข้ามาคือ Facebook (Paid Ads) และ Direct</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card col-span-8">
+                <h2 class="card-header">🚀 แผนการปรับเปลี่ยนและเพิ่มกลยุทธ์ (Strategic Action Plans)</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 35%;">กลยุทธ์หลัก (Strategy)</th>
+                                <th style="width: 50%;">รายละเอียดการดำเนินงาน (Action Plan)</th>
+                                <th style="width: 15%;">ความสำคัญ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="strategy-title">1. Mobile-First & Seamless UX</div>
+                                </td>
+                                <td>
+                                    <ul class="action-list">
+                                        <li><strong>เพิ่มความเร็วหน้าเว็บ:</strong> บีบอัดรูปภาพและปรับแต่งโค้ดให้โหลดเร็วขึ้น</li>
+                                        <li><strong>ปรับปรุงปุ่ม (CTA):</strong> ทำให้ปุ่มสั่งซื้อใหญ่และกดง่ายขึ้น (Sticky Button)</li>
+                                    </ul>
+                                </td>
+                                <td><span class="badge-status high">สูงมาก (ด่วน)</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="strategy-title">2. Caviar "Hero Product" Campaign</div>
+                                </td>
+                                <td>
+                                    <ul class="action-list">
+                                        <li><strong>สร้าง Landing Page:</strong> จัดทำหน้าโปรโมชั่นพิเศษสำหรับ Caviar</li>
+                                        <li><strong>ชูบริการ Catering:</strong> สร้างเนื้อหาเจาะกลุ่มลูกค้าระดับองค์กร</li>
+                                    </ul>
+                                </td>
+                                <td><span class="badge-status high">สูงมาก</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="strategy-title">3. Targeted Social Commerce</div>
+                                </td>
+                                <td>
+                                    <ul class="action-list">
+                                        <li><strong>Retargeting Ads:</strong> นำข้อมูลผู้เข้าชมไปยิงโฆษณาซ้ำบน Facebook</li>
+                                        <li><strong>ปรับคอนเทนต์:</strong> นำเสนอภาพลักษณ์ความสำเร็จ หรือของขวัญสำหรับเจ้านาย</li>
+                                    </ul>
+                                </td>
+                                <td><span class="badge-status med">ปานกลาง</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fb-section">
+        <div class="fb-topbar">
+            <h1>Performance Dashboard: Facebook Ads</h1>
+            <div class="fb-date-badge">15 ก.พ. - 16 มี.ค. 2026</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="fb-kpi-item">
+                <span class="fb-kpi-title">งบประมาณรวม (Total Spend)</span>
+                <span class="fb-kpi-value">9,974.93 ฿</span>
+            </div>
+            <div class="fb-kpi-item">
+                <span class="fb-kpi-title">การแสดงผล (Impressions)</span>
+                <span class="fb-kpi-value">235,495</span>
+            </div>
+            <div class="fb-kpi-item">
+                <span class="fb-kpi-title">การเข้าถึง (Reach)</span>
+                <span class="fb-kpi-value">173,811</span>
+            </div>
+            <div class="fb-kpi-item">
+                <span class="fb-kpi-title">จำนวนการคลิกลิงก์ (Link Clicks)</span>
+                <span class="fb-kpi-value">6,664</span>
+            </div>
+        </div>
+
+        <div class="fb-audience-grid">
+            <div class="card">
+                <div class="fb-card-header">ข้อมูลกลุ่มเป้าหมาย: อายุและเพศ (Age & Gender)</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ช่วงอายุ</th>
+                                <th class="text-right">ผู้ชาย (%)</th>
+                                <th class="text-right">ผู้หญิง (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>18 - 24 ปี</td>
+                                <td class="text-right">1.7%</td>
+                                <td class="text-right">0.9%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>25 - 34 ปี</strong></td>
+                                <td class="text-right" style="color: var(--fb-brand-primary); font-weight: 600;">17.5%</td>
+                                <td class="text-right" style="color: var(--fb-brand-primary); font-weight: 600;">10.1%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>35 - 44 ปี</strong></td>
+                                <td class="text-right" style="color: var(--fb-brand-primary); font-weight: 600;">19.8%</td>
+                                <td class="text-right" style="color: var(--fb-brand-primary); font-weight: 600;">11.8%</td>
+                            </tr>
+                            <tr>
+                                <td>45 - 54 ปี</td>
+                                <td class="text-right">10.5%</td>
+                                <td class="text-right">5.7%</td>
+                            </tr>
+                            <tr>
+                                <td>55 - 64 ปี</td>
+                                <td class="text-right">5.9%</td>
+                                <td class="text-right">5.0%</td>
+                            </tr>
+                            <tr>
+                                <td>65+ ปี</td>
+                                <td class="text-right">5.0%</td>
+                                <td class="text-right">6.1%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="fb-card-header">พื้นที่ยอดนิยม (Top Locations)</div>
+                <div class="table-container">
+                    <table style="margin-bottom: 20px;">
+                        <thead>
+                            <tr>
+                                <th>ประเทศ (Top Countries)</th>
+                                <th class="text-right">สัดส่วน (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🇹🇭 ไทย (Thailand)</td>
+                                <td class="text-right" style="font-weight: 600;">95.9%</td>
+                            </tr>
+                            <tr>
+                                <td>🇮🇹 อิตาลี (Italy)</td>
+                                <td class="text-right">1.6%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>เมือง (Top Cities)</th>
+                                <th class="text-right">สัดส่วน (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>กรุงเทพมหานคร</td>
+                                <td class="text-right" style="font-weight: 600;">31.6%</td>
+                            </tr>
+                            <tr>
+                                <td>เชียงใหม่</td>
+                                <td class="text-right">2.4%</td>
+                            </tr>
+                            <tr>
+                                <td>นนทบุรี</td>
+                                <td class="text-right">1.9%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="fb-main-grid">
+            <div class="card">
+                <div class="fb-card-header">ประสิทธิภาพแยกตามแคมเปญ (Campaign Performance)</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ชื่อแคมเปญ</th>
+                                <th>งบประมาณที่ใช้</th>
+                                <th>การแสดงผล</th>
+                                <th>จำนวนคลิก</th>
+                                <th>CPC</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>CaviarCatering</strong></td>
+                                <td class="text-right">3,594.46</td>
+                                <td class="text-right">138,380</td>
+                                <td class="text-right">3,991</td>
+                                <td class="text-right">0.90 ฿</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Truffle</strong></td>
+                                <td class="text-right">3,488.70</td>
+                                <td class="text-right">31,909</td>
+                                <td class="text-right">284</td>
+                                <td class="text-right">12.28 ฿</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Website-Caviar-only</strong></td>
+                                <td class="text-right">2,211.98</td>
+                                <td class="text-right">60,247</td>
+                                <td class="text-right">2,348</td>
+                                <td class="text-right">0.94 ฿</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Caviar-inbox</strong></td>
+                                <td class="text-right">679.79</td>
+                                <td class="text-right">4,959</td>
+                                <td class="text-right">41</td>
+                                <td class="text-right">16.58 ฿</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="fb-card-header">ข้อมูลสำคัญ (Ads Insights)</div>
+                <ul>
+                    <li>แคมเปญ <strong>"CaviarCatering"</strong> เป็นแคมเปญที่ใช้งบประมาณสูงสุด แต่สามารถสร้างจำนวนการคลิกลิงก์ได้สูงที่สุดและมีประสิทธิภาพความคุ้มค่าด้านต้นทุนต่อคลิก (CPC) ที่ดีเยี่ยม</li>
+                    <li style="color: var(--fb-brand-primary); background-color: var(--fb-accent-color); padding: 10px; border-radius: 6px; margin-top: 15px;">
+                        <strong>สรุปกลุ่มเป้าหมายหลัก:</strong> จากข้อมูลพบว่าผู้ใช้งานส่วนใหญ่เป็นกลุ่มคนทำงานช่วงอายุ <strong>35-44 ปี (31.6%)</strong> และ <strong>25-34 ปี (27.6%)</strong> โดยมีสัดส่วนผู้ชายสูงกว่าผู้หญิง พื้นที่ที่มีการเข้าถึงสูงที่สุดคือ <strong>กรุงเทพมหานคร (31.6%)</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-subtitle">ข้อมูลประสิทธิภาพโพสต์บนเพจ (Organic Page Posts)</h2>
+        
+        <div class="kpi-grid">
+            <div class="fb-kpi-item" style="border-left-color: var(--text-muted);">
+                <span class="fb-kpi-title">จำนวนโพสต์ทั้งหมด</span>
+                <span class="fb-kpi-value" style="color: var(--text-dark);">8</span>
+            </div>
+            <div class="fb-kpi-item" style="border-left-color: var(--success);">
+                <span class="fb-kpi-title">ยอดผู้ชมรวม (Reach)</span>
+                <span class="fb-kpi-value" style="color: var(--success);">1,635</span>
+            </div>
+            <div class="fb-kpi-item" style="border-left-color: var(--primary);">
+                <span class="fb-kpi-title">ยอดอิมเพรสชั่นรวม</span>
+                <span class="fb-kpi-value" style="color: var(--primary);">1,768</span>
+            </div>
+            <div class="fb-kpi-item" style="border-left-color: var(--warning);">
+                <span class="fb-kpi-title">ยอดดูรวม (Views)</span>
+                <span class="fb-kpi-value" style="color: var(--warning);">2,150</span>
+            </div>
+        </div>
+
+        <div class="fb-main-grid">
+            <div class="card">
+                <div class="fb-card-header">เปรียบเทียบ Reach และ Impressions แต่ละโพสต์</div>
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <div class="fb-card-header">สัดส่วน Reach จาก 5 โพสต์ยอดนิยม</div>
+                <div class="chart-container">
+                    <canvas id="shareChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="fb-card-header">รายละเอียดข้อมูลรายโพสต์ (เรียงตามยอด Reach)</div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="text-left" width="10%">ID โพสต์</th>
+                            <th class="text-left" width="40%">เนื้อหาโพสต์ (หัวข้อ)</th>
+                            <th class="text-center" width="10%">ประเภท</th>
+                            <th class="text-right" width="10%">Reach</th>
+                            <th class="text-right" width="10%">Impressions</th>
+                            <th class="text-right" width="10%">Views</th>
+                            <th class="text-center" width="10%">ลิงก์</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-left">1509647337833456</td>
+                            <td class="post-title-cell"><div class="post-title-text">🍄 Indulge in the Unrivaled Aroma of Italian Black Truffles 🇮🇹</div></td>
+                            <td class="text-center">รูปภาพ</td>
+                            <td class="text-right" style="color: var(--success); font-weight: 600;">923</td>
+                            <td class="text-right">981</td>
+                            <td class="text-right">1,134</td>
+                            <td class="text-center"><a href="https://www.facebook.com/truffletcoltd/posts/pfbid02whJb4r7AnMkL4EjwTAMAdoQ8iYAe52w57Nsgf4JTDHK4QtDPzauBXTsXUkYhNwUal" target="_blank" class="view-btn-badge">View</a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">1516017817196408</td>
+                            <td class="post-title-cell"><div class="post-title-text">The Orange Jewel of Flavor Indulge in the satisfying pop and unique texture of Trout Caviar.</div></td>
+                            <td class="text-center">รูปภาพ</td>
+                            <td class="text-right" style="color: var(--success); font-weight: 600;">224</td>
+                            <td class="text-right">249</td>
+                            <td class="text-right">293</td>
+                            <td class="text-center"><a href="https://www.facebook.com/truffletcoltd/posts/pfbid02ECkV26Qb4yZKCF8Db4UmnG52gr2SW13xLZSLLqDKFSsRJPi8V1ChhFDfSpxfWSuQl" target="_blank" class="view-btn-badge">View</a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">1525874079544115</td>
+                            <td class="post-title-cell"><div class="post-title-text">✨ Unveil the World's Finest Caviar, Now at Tops ✨</div></td>
+                            <td class="text-center">รูปภาพ</td>
+                            <td class="text-right" style="color: var(--success); font-weight: 600;">116</td>
+                            <td class="text-right">130</td>
+                            <td class="text-right">194</td>
+                            <td class="text-center"><a href="https://www.facebook.com/truffletcoltd/posts/pfbid02oUAXbPfpjbPcaS5yp84S8FpxsEPPjhZMaAm2MprnPPyktG1p81QkjxpqvAAJRxc8l" target="_blank" class="view-btn-badge">View</a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">1531812618950261</td>
+                            <td class="post-title-cell"><div class="post-title-text">🍄 Experience the perfect balance with our 5% Black Truffle Sauce 🇮🇹</div></td>
+                            <td class="text-center">รูปภาพ</td>
+                            <td class="text-right" style="color: var(--success); font-weight: 600;">99</td>
+                            <td class="text-right">105</td>
+                            <td class="text-right">122</td>
+                            <td class="text-center"><a href="https://www.facebook.com/truffletcoltd/posts/pfbid0wJoogKXkyN6YbykgkrRh2DvJKxQUjNFif2x52E6LG5BnpfBMJMe8ZaKwTXfpBUGRl" target="_blank" class="view-btn-badge">View</a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">1519828350148688</td>
+                            <td class="post-title-cell"><div class="post-title-text">✨ The Perfect Match! White Truffle & Porcini Now in One Bottle 🍄</div></td>
+                            <td class="text-center">รูปภาพ</td>
+                            <td class="text-right" style="color: var(--success); font-weight: 600;">96</td>
+                            <td class="text-right">108</td>
+                            <td class="text-right">148</td>
+                            <td class="text-center"><a href="https://www.facebook.com/truffletcoltd/posts/pfbid02SnpX4voyDu492ZFAN49ZgKKmsEz4jC5xTpSgZg4kx7ZYT83Qzb9gSQ4REdqu41ZEl" target="_blank" class="view-btn-badge">View</a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">1522516273213229</td>
+                            <td class="post-title-cell"><div class="post-title-text">Experience the perfect fusion of nutrition and world-class flavor...</div></td>
+                            <td class="text-center">รูปภาพ</td>
+                            <td class="text-right" style="color: var(--success); font-weight: 600;">76</td>
+                            <td class="text-right">86</td>
+                            <td class="text-right">120</td>
+                            <td class="text-center"><a href="https://www.facebook.com/truffletcoltd/posts/pfbid0ugERc3a2qsQ5hqr7AHZ4SmkCeagVtgxEB88vY3TUJjL1XRJn9kzCChfrpxscFR2sl" target="_blank" class="view-btn-badge">View</a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">1528321842632672</td>
+                            <td class="post-title-cell"><div class="post-title-text">✨ Fresh Black Truffle 🇮🇹 – Freshness Delivered Daily</div></td>
+                            <td class="text-center">รูปภาพ</td>
+                            <td class="text-right" style="color: var(--success); font-weight: 600;">59</td>
+                            <td class="text-right">63</td>
+                            <td class="text-right">85</td>
+                            <td class="text-center"><a href="https://www.facebook.com/truffletcoltd/posts/pfbid034ZV4D1WZTRzRAV5BVyjaercat3BmFoiBBGFsQzTyxQDdmJx7kpmo6iAcYeSE5rFWl" target="_blank" class="view-btn-badge">View</a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">1534376252027231</td>
+                            <td class="post-title-cell"><div class="post-title-text">🇮🇹 Direct from Italy! 3 kg of Fresh Black Truffles. ✈️</div></td>
+                            <td class="text-center">รูปภาพ</td>
+                            <td class="text-right" style="color: var(--success); font-weight: 600;">42</td>
+                            <td class="text-right">46</td>
+                            <td class="text-right">54</td>
+                            <td class="text-center"><a href="https://www.facebook.com/truffletcoltd/posts/pfbid0evu43Wr41iDvKAhffz5P7eVSTeY9a1YeHLtorhBs2QSn5GBDdASDYQrZArViYoHDl" target="_blank" class="view-btn-badge">View</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card">
+            <div class="fb-card-header">ข้อเสนอแนะและแผนการดำเนินงาน (Recommendations & Next Steps)</div>
+            <ol>
+                <li><strong>เจาะกลุ่มเป้าหมายให้แคบลง (Audience Optimization):</strong> เนื่องจากฐานผู้ใช้งานหลักคือผู้ชายวัย 25-44 ปี ในเขตกรุงเทพฯ ควรปรับคอนเทนต์โฆษณาให้ตรงกับไลฟ์สไตล์ของคนกลุ่มนี้ (เช่น ภาพลักษณ์นักธุรกิจ, การมอบของขวัญ, การจัดเลี้ยง)</li>
+                <li><strong>ปรับโครงสร้างงบประมาณ (Budget Reallocation):</strong> พิจารณาโยกงบประมาณหรือเพิ่มการลงทุนในแคมเปญ <em>CaviarCatering</em> และ <em>Website-Caviar-only</em> เนื่องจากมีต้นทุนต่อคลิก (CPC) ที่ต่ำมากและสร้าง Traffic ได้ปริมาณสูง</li>
+                <li><strong>ทบทวนแคมเปญที่มีต้นทุนสูง (Campaign Optimization):</strong> แคมเปญ <em>Truffle</em> และ <em>Caviar-inbox</em> มีต้นทุนต่อการคลิกค่อนข้างสูง (12-16 บาท) ควรทำการ A/B Testing ใหม่ในส่วนของรูปภาพโฆษณา (Creative) โดยเน้นให้โดนใจกลุ่มคนเมืองและวัยทำงานมากขึ้น</li>
+            </ol>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const postLabels = [
+        'Italian Black Truffles', 
+        'Trout Caviar', 
+        'Finest Caviar @Tops', 
+        '5% Truffle Sauce', 
+        'White Truffle & Porcini', 
+        'Nutrition & Flavor', 
+        'Fresh Black Truffle', 
+        'Direct from Italy 3kg'
+    ];
+    const reachData = [923, 224, 116, 99, 96, 76, 59, 42];
+    const impData = [981, 249, 130, 105, 108, 86, 63, 46];
+
+    const ctxBar = document.getElementById('performanceChart').getContext('2d');
+    new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+            labels: postLabels,
+            datasets: [
+                {
+                    label: 'Reach (ผู้ชม)',
+                    data: reachData,
+                    backgroundColor: '#10B981', /* Success Green */
+                    borderRadius: 4
+                },
+                {
+                    label: 'Impressions (อิมเพรสชั่น)',
+                    data: impData,
+                    backgroundColor: '#0f204b', /* fb-brand-primary */
+                    borderRadius: 4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' }
+            },
+            scales: {
+                y: { beginAtZero: true },
+                x: {
+                    ticks: {
+                        maxRotation: 45,
+                        minRotation: 45,
+                        font: { size: 11 }
+                    }
+                }
+            }
+        }
+    });
+
+    const ctxPie = document.getElementById('shareChart').getContext('2d');
+    new Chart(ctxPie, {
+        type: 'doughnut',
+        data: {
+            labels: postLabels.slice(0, 5),
+            datasets: [{
+                data: reachData.slice(0, 5),
+                backgroundColor: [
+                    '#0f204b', /* fb-brand-primary */
+                    '#3B82F6', /* primary-light */
+                    '#8B5CF6', /* accent */
+                    '#10B981', /* success */
+                    '#D97706'  /* warning */
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: {
+                        boxWidth: 12,
+                        font: { size: 11 }
+                    }
+                }
+            },
+            cutout: '65%'
+        }
+    });
+</script>
+
+</body>
+</html>
